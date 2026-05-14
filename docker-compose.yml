@@ -1,0 +1,91 @@
+version: '3.8'
+
+# ─────────────────────────────────────────────
+#  Airflow + PostgreSQL — локальная среда
+#  Запуск: docker compose up -d
+#  UI:     http://localhost:8080  (admin / admin)
+# ─────────────────────────────────────────────
+
+x-airflow-common: &airflow-common
+  image: apache/airflow:2.9.1
+  environment:
+    AIRFLOW__CORE__EXECUTOR: LocalExecutor
+    AIRFLOW__DATABASE__SQL_ALCHEMY_CONN: postgresql+psycopg2://airflow:airflow@postgres/airflow
+    AIRFLOW__CORE__LOAD_EXAMPLES: "false"
+    AIRFLOW__CORE__DAGS_ARE_PAUSED_AT_CREATION: "false"
+    AIRFLOW__WEBSERVER__SECRET_KEY: "supersecretkey-change-in-prod"
+    # Подключение к нашей БД с данными (отдельная от БД Airflow)
+    AIRFLOW_CONN_POSTGRES_ETL: "postgresql://etl_user:etl_pass@postgres:5432/etl_db"
+    _PIP_ADDITIONAL_REQUIREMENTS: "requests pandas psycopg2-binary"
+  volumes:
+    - ./dags:/opt/airflow/dags
+    - ./logs:/opt/airflow/logs
+    - ./plugins:/opt/airflow/plugins
+  depends_on:
+    postgres:
+      condition: service_healthy
+  networks:
+    - airflow-net
+
+services:
+
+  # ── PostgreSQL ──────────────────────────────
+  postgres:
+    image: postgres:16
+    environment:
+      POSTGRES_USER: airflow
+      POSTGRES_PASSWORD: airflow
+      POSTGRES_DB: airflow
+      # Второй скрипт создаст etl_db при старте
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+      - ./init-etl-db.sql:/docker-entrypoint-initdb.d/init-etl-db.sql
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "airflow"]
+      interval: 5s
+      retries: 10
+    networks:
+      - airflow-net
+
+  # ── Airflow: инициализация БД ───────────────
+  airflow-init:
+    <<: *airflow-common
+    entrypoint: /bin/bash
+    command:
+      - -c
+      - |
+        airflow db migrate
+        airflow users create \
+          --username admin \
+          --firstname Maksat \
+          --lastname Zhanseytov \
+          --role Admin \
+          --email palmarome111@gmail.com \
+          --password admin
+    restart: on-failure
+
+  # ── Airflow: планировщик ────────────────────
+  airflow-scheduler:
+    <<: *airflow-common
+    command: scheduler
+    restart: always
+
+  # ── Airflow: веб-интерфейс ──────────────────
+  airflow-webserver:
+    <<: *airflow-common
+    command: webserver
+    ports:
+      - "8080:8080"
+    restart: always
+    healthcheck:
+      test: ["CMD", "curl", "--fail", "http://localhost:8080/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 5
+
+volumes:
+  postgres-data:
+
+networks:
+  airflow-net:
+    driver: bridge

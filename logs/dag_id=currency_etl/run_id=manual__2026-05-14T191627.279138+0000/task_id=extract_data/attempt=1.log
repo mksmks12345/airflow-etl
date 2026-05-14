@@ -1,0 +1,22 @@
+[2026-05-14T19:16:27.759+0000] {local_task_job_runner.py:120} INFO - ::group::Pre task execution logs
+[2026-05-14T19:16:27.776+0000] {taskinstance.py:2076} INFO - Dependencies all met for dep_context=non-requeueable deps ti=<TaskInstance: currency_etl.extract_data manual__2026-05-14T19:16:27.279138+00:00 [queued]>
+[2026-05-14T19:16:27.780+0000] {taskinstance.py:2076} INFO - Dependencies all met for dep_context=requeueable deps ti=<TaskInstance: currency_etl.extract_data manual__2026-05-14T19:16:27.279138+00:00 [queued]>
+[2026-05-14T19:16:27.781+0000] {taskinstance.py:2306} INFO - Starting attempt 1 of 3
+[2026-05-14T19:16:27.791+0000] {taskinstance.py:2330} INFO - Executing <Task(PythonOperator): extract_data> on 2026-05-14 19:16:27.279138+00:00
+[2026-05-14T19:16:27.798+0000] {logging_mixin.py:188} WARNING - /home/***/.local/lib/python3.12/site-packages/***/task/task_runner/standard_task_runner.py:61 DeprecationWarning: This process (pid=207) is multi-threaded, use of fork() may lead to deadlocks in the child.
+[2026-05-14T19:16:27.796+0000] {standard_task_runner.py:90} INFO - Running: ['***', 'tasks', 'run', 'currency_etl', 'extract_data', 'manual__2026-05-14T19:16:27.279138+00:00', '--job-id', '13', '--raw', '--subdir', 'DAGS_FOLDER/currency_etl.py', '--cfg-path', '/tmp/tmp66lh90gc']
+[2026-05-14T19:16:27.798+0000] {standard_task_runner.py:63} INFO - Started process 209 to run task
+[2026-05-14T19:16:27.798+0000] {standard_task_runner.py:91} INFO - Job 13: Subtask extract_data
+[2026-05-14T19:16:27.833+0000] {task_command.py:426} INFO - Running <TaskInstance: currency_etl.extract_data manual__2026-05-14T19:16:27.279138+00:00 [running]> on host 71ef634651ea
+[2026-05-14T19:16:27.984+0000] {taskinstance.py:2648} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='maksat' AIRFLOW_CTX_DAG_ID='currency_etl' AIRFLOW_CTX_TASK_ID='extract_data' AIRFLOW_CTX_EXECUTION_DATE='2026-05-14T19:16:27.279138+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='manual__2026-05-14T19:16:27.279138+00:00'
+[2026-05-14T19:16:27.985+0000] {taskinstance.py:430} INFO - ::endgroup::
+[2026-05-14T19:16:27.992+0000] {logging_mixin.py:188} WARNING - /home/***/.local/lib/python3.12/site-packages/***/utils/context.py:320 AirflowContextDeprecationWarning: Accessing 'execution_date' from the template is deprecated and will be removed in a future version. Please use 'data_interval_start' or 'logical_date' instead.
+[2026-05-14T19:16:27.994+0000] {currency_etl.py:67} INFO - Запрашиваем курсы за 14.05.2026: https://nationalbank.kz/rss/get_rates.cfm?fdate=14.05.2026
+[2026-05-14T19:16:28.260+0000] {currency_etl.py:73} INFO - Получено 10838 байт данных
+[2026-05-14T19:16:28.302+0000] {currency_etl.py:82} INFO - Данные успешно извлечены и сохранены в XCom
+[2026-05-14T19:16:28.304+0000] {python.py:237} INFO - Done. Returned value was: None
+[2026-05-14T19:16:28.305+0000] {taskinstance.py:441} INFO - ::group::Post task execution logs
+[2026-05-14T19:16:28.311+0000] {taskinstance.py:1206} INFO - Marking task as SUCCESS. dag_id=currency_etl, task_id=extract_data, run_id=manual__2026-05-14T19:16:27.279138+00:00, execution_date=20260514T191627, start_date=20260514T191627, end_date=20260514T191628
+[2026-05-14T19:16:28.332+0000] {local_task_job_runner.py:240} INFO - Task exited with return code 0
+[2026-05-14T19:16:28.345+0000] {taskinstance.py:3498} INFO - 1 downstream tasks scheduled from follow-on schedule check
+[2026-05-14T19:16:28.351+0000] {local_task_job_runner.py:222} INFO - ::endgroup::
