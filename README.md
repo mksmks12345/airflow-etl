@@ -1,4 +1,4 @@
-# Airflow ETL — Курсы валют НБК → PostgreSQL
+# Airflow ETL — Курсы валют НБК
 
 Учебный pet-проект: реальный ETL-пайплайн на Apache Airflow.  
 Данные: Национальный Банк Казахстана (публичное API).
@@ -28,7 +28,7 @@ https://www.docker.com/products/docker-desktop/
 ```bash
 mkdir airflow-etl
 cd airflow-etl
-# скопируй сюда все файлы из архива
+# скопировать сюда все файлы из архива
 ```
 
 ### 3. Создать папки для логов (нужны права)
@@ -52,7 +52,7 @@ docker compose up -d
 - Логин: `admin`
 - Пароль: `admin`
 
-DAG `currency_etl` появится в списке — нажми кнопку ▶ (Trigger DAG) чтобы запустить вручную.
+DAG `currency_etl` появится в списке — нажать кнопку ▶ (Trigger DAG) чтобы запустить вручную.
 
 ---
 
@@ -103,13 +103,3 @@ docker compose down -v       # остановить + удалить данны�
 - Python 3.11 (внутри контейнера)
 - Библиотеки: requests, pandas, psycopg2-binary
 
----
-
-## Что это показывает на собеседовании
-1. Понимание ETL-принципов (Extract → Transform → Load)
-2. Работа с DAG-ами в Airflow (PythonOperator, зависимости, расписание)
-3. Работа с реальным API и XML
-4. SQL: upsert-паттерн (`ON CONFLICT DO UPDATE`)
-5. Проектирование схемы БД (индексы, уникальные ключи)
-6. Обработка ошибок и логирование
-7. Docker Compose для локальной разработки
